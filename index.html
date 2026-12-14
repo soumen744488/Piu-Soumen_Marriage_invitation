@@ -75,6 +75,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 .trip summary{cursor:pointer;list-style:none;display:inline-block;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;font-size:.92rem;font-weight:400;color:var(--navy)}
 .trip summary::-webkit-details-marker{display:none}
 .trip summary:hover,.trip[open] summary{background:var(--navy);color:var(--ivory)}
+.dress{margin-top:30px;text-align:left}
+.dr{padding:16px 0;border-top:1px solid #dcd3bb}
+.dr:last-child{border-bottom:1px solid #dcd3bb}
+.dr h3{font-size:1.5rem;display:flex;align-items:center;gap:10px}
+.dr .sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+.dr .dd{color:var(--muted);font-size:.9rem}
+.dr .ds{font-weight:400;margin-top:4px}
 .routes{margin-top:22px;text-align:left;display:grid;gap:26px}
 .route h3{font-size:1.5rem;margin-bottom:8px}
 .train{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:14px 0;border-top:1px solid #dcd3bb}
@@ -161,6 +168,13 @@ footer small{display:block;font-family:var(--sans);font-size:.8rem;color:#9aa3c4
   </div>
 </section>
 
+<section id="dress" style="padding-top:24px">
+  <h2 data-i18n="dcT"></h2>
+  <div class="rule"></div>
+  <p class="lead" data-i18n="dcL"></p>
+  <div class="dress" id="dressList"></div>
+</section>
+
 <section id="travel" style="padding:8px 24px 24px">
   <details class="trip" open>
     <summary data-i18n="trainB"></summary>
@@ -239,6 +253,12 @@ const CONFIG = {
     { key: "brC", file: "card-bride.jpg", pdf: "card-bride.pdf", download: "Piu-Soumen-Invitation-Bride-Side.jpg", pdfName: "Piu-Soumen-Invitation-Bride-Side.pdf" },
     { key: "grC", file: "card-groom.jpg", pdf: "card-groom.pdf", download: "Piu-Soumen-Invitation-Groom-Side.jpg", pdfName: "Piu-Soumen-Invitation-Groom-Side.pdf" }
   ],
+  showDress: true,         // false = hide the dress code section
+  dress: [
+    { date: "2027-01-26", title: "haldi", wear: "dcY", color: "#e8b923" },
+    { date: "2027-01-26", title: "ev0",   wear: "dcA" },
+    { date: "2027-01-27", title: "ev1",   wear: "dcA" }
+  ],
   showTrains: true,        // false = hide train section
   trains: [
     { route: "Santragachi Junction (SRC) to Garhbeta (GBA)", list: [
@@ -278,6 +298,7 @@ en:{names:["Piu","&","Soumen"],music:"Music",
  cdT:"Counting down",d:"days",h:"hours",m:"minutes",s:"seconds",
  evT:"The celebrations",evL:"Save the dates and find your way to the venue.",
  dir:"Get directions",gcal:"Google Calendar",ics:"Apple / Outlook",all:"Save both events to calendar",share:"Share invitation",
+ dcT:"Dress code",dcL:"What to wear for each celebration.",haldi:"Haldi Ceremony",dcY:"Yellow ethnic wear",dcA:"Ethnic or formal, as you like",
  ev0:"Marriage Ceremony",ev1:"Reception",
  trainB:"Travelling by train? Tap to see options",trainL:"Nearest station: Garhbeta (GBA).",trainN:"Please confirm timings on IRCTC or NTES before you travel.",
  rsvpT:"Will you join us?",rsvpL:"Let us know you're coming so we can welcome you properly.",rsvpB:"Confirm on WhatsApp",rsvpS:"Share this invitation",
@@ -291,6 +312,7 @@ hi:{names:["पीयू","और","सौमेन"],music:"संगीत",
  cdT:"उलटी गिनती",d:"दिन",h:"घंटे",m:"मिनट",s:"सेकंड",
  evT:"समारोह",evL:"तारीखें सहेजें और स्थान तक पहुँचने का रास्ता पाएँ।",
  dir:"रास्ता देखें",gcal:"गूगल कैलेंडर",ics:"Apple / Outlook",all:"दोनों कार्यक्रम कैलेंडर में सहेजें",share:"निमंत्रण साझा करें",
+ dcT:"ड्रेस कोड",dcL:"हर समारोह के लिए पहनावा।",haldi:"हल्दी की रस्म",dcY:"पीले रंग के पारंपरिक वस्त्र",dcA:"पारंपरिक या फ़ॉर्मल, जैसा आपको पसंद हो",
  ev0:"विवाह समारोह",ev1:"स्वागत समारोह",
  trainB:"ट्रेन से आ रहे हैं? विकल्प देखने के लिए टैप करें",trainL:"निकटतम स्टेशन: गढ़बेटा (GBA)।",trainN:"यात्रा से पहले IRCTC या NTES पर समय की पुष्टि करें।",
  rsvpT:"क्या आप हमारे साथ होंगे?",rsvpL:"अपने आने की सूचना दें ताकि हम आपका स्वागत कर सकें।",rsvpB:"WhatsApp पर पुष्टि करें",rsvpS:"यह निमंत्रण साझा करें",
@@ -304,6 +326,7 @@ bn:{names:["পিউ","ও","সৌমেন"],music:"সংগীত",
  cdT:"উল্টো গণনা",d:"দিন",h:"ঘণ্টা",m:"মিনিট",s:"সেকেন্ড",
  evT:"অনুষ্ঠানসূচি",evL:"তারিখ সংরক্ষণ করুন এবং অনুষ্ঠানস্থলের পথ খুঁজে নিন।",
  dir:"পথ দেখুন",gcal:"গুগল ক্যালেন্ডার",ics:"Apple / Outlook",all:"দুটি অনুষ্ঠানই ক্যালেন্ডারে সংরক্ষণ করুন",share:"আমন্ত্রণ শেয়ার করুন",
+ dcT:"পোশাকবিধি",dcL:"প্রতিটি অনুষ্ঠানের জন্য কী পরবেন।",haldi:"গায়ে হলুদ",dcY:"হলুদ রঙের ঐতিহ্যবাহী পোশাক",dcA:"ঐতিহ্যবাহী বা ফরমাল, আপনার পছন্দমতো",
  ev0:"শুভ বিবাহ",ev1:"রিসেপশন",
  trainB:"ট্রেনে আসছেন? বিকল্প দেখতে ট্যাপ করুন",trainL:"নিকটতম স্টেশন: গড়বেতা (GBA)।",trainN:"যাত্রার আগে IRCTC বা NTES-এ সময় মিলিয়ে নিন।",
  rsvpT:"আপনি কি আসছেন?",rsvpL:"আপনার আসার কথা জানান, যাতে আমরা ঠিকভাবে আপনাকে স্বাগত জানাতে পারি।",rsvpB:"WhatsApp-এ নিশ্চিত করুন",rsvpS:"এই আমন্ত্রণ শেয়ার করুন",
@@ -317,6 +340,7 @@ or:{names:["ପିଉ","ଓ","ସୌମେନ"],music:"ସଂଗୀତ",
  cdT:"ଉଲଟା ଗଣନା",d:"ଦିନ",h:"ଘଣ୍ଟା",m:"ମିନିଟ୍",s:"ସେକେଣ୍ଡ",
  evT:"ଉତ୍ସବ",evL:"ତାରିଖ ସଂରକ୍ଷଣ କରନ୍ତୁ ଏବଂ ସ୍ଥାନକୁ ଯିବା ବାଟ ଦେଖନ୍ତୁ।",
  dir:"ବାଟ ଦେଖନ୍ତୁ",gcal:"ଗୁଗଲ୍ କ୍ୟାଲେଣ୍ଡର",ics:"Apple / Outlook",all:"ଉଭୟ ଅନୁଷ୍ଠାନ କ୍ୟାଲେଣ୍ଡରରେ ସଂରକ୍ଷଣ କରନ୍ତୁ",share:"ନିମନ୍ତ୍ରଣ ସେୟାର୍ କରନ୍ତୁ",
+ dcT:"ପୋଷାକ ସୂଚନା",dcL:"ପ୍ରତ୍ୟେକ ଉତ୍ସବ ପାଇଁ କେଉଁ ପୋଷାକ ପିନ୍ଧିବେ।",haldi:"ହଳଦୀ ରୀତି",dcY:"ହଳଦିଆ ରଙ୍ଗର ପାରମ୍ପରିକ ପୋଷାକ",dcA:"ପାରମ୍ପରିକ କିମ୍ବା ଫର୍ମାଲ୍, ଆପଣଙ୍କ ପସନ୍ଦ ଅନୁସାରେ",
  ev0:"ବିବାହ ଉତ୍ସବ",ev1:"ରିସେପ୍ସନ୍",
  trainB:"ଟ୍ରେନରେ ଆସୁଛନ୍ତି? ବିକଳ୍ପ ଦେଖିବାକୁ ଟାପ୍ କରନ୍ତୁ",trainL:"ନିକଟତମ ଷ୍ଟେସନ୍: ଗଢ଼ବେତା (GBA)।",trainN:"ଯାତ୍ରା ପୂର୍ବରୁ IRCTC କିମ୍ବା NTES ରେ ସମୟ ଯାଞ୍ଚ କରନ୍ତୁ।",
  rsvpT:"ଆପଣ କ’ଣ ଆସିବେ?",rsvpL:"ଆପଣଙ୍କ ଆସିବା ବିଷୟରେ ଜଣାନ୍ତୁ, ଯେପରି ଆମେ ଆପଣଙ୍କୁ ଭଲ ଭାବରେ ସ୍ୱାଗତ କରିପାରିବୁ।",rsvpB:"WhatsApp ରେ ନିଶ୍ଚିତ କରନ୍ତୁ",rsvpS:"ଏହି ନିମନ୍ତ୍ରଣ ସେୟାର୍ କରନ୍ତୁ",
@@ -330,6 +354,7 @@ te:{names:["పియు","&","సౌమెన్"],music:"సంగీతం",
  cdT:"కౌంట్‌డౌన్",d:"రోజులు",h:"గంటలు",m:"నిమిషాలు",s:"సెకన్లు",
  evT:"వేడుకలు",evL:"తేదీలను సేవ్ చేసుకోండి, వేదికకు దారి తెలుసుకోండి.",
  dir:"దారి చూడండి",gcal:"గూగుల్ క్యాలెండర్",ics:"Apple / Outlook",all:"రెండు కార్యక్రమాలను క్యాలెండర్‌లో సేవ్ చేయండి",share:"ఆహ్వానాన్ని షేర్ చేయండి",
+ dcT:"డ్రెస్ కోడ్",dcL:"ప్రతి వేడుకకు ధరించాల్సిన దుస్తులు.",haldi:"పసుపు కార్యక్రమం",dcY:"పసుపు రంగు సంప్రదాయ దుస్తులు",dcA:"సంప్రదాయ లేదా ఫార్మల్, మీ ఇష్టం",
  ev0:"వివాహ వేడుక",ev1:"రిసెప్షన్",
  trainB:"రైలులో వస్తున్నారా? ఎంపికల కోసం నొక్కండి",trainL:"సమీప స్టేషన్: గడ్‌బేటా (GBA).",trainN:"ప్రయాణానికి ముందు IRCTC లేదా NTESలో సమయాలను నిర్ధారించుకోండి.",
  rsvpT:"మీరు మాతో చేరతారా?",rsvpL:"మీ రాకను తెలియజేయండి, మేము మిమ్మల్ని సముచితంగా స్వాగతిస్తాము.",rsvpB:"WhatsAppలో నిర్ధారించండి",rsvpS:"ఈ ఆహ్వానాన్ని షేర్ చేయండి",
@@ -401,6 +426,15 @@ function renderEvents(){
       </div>
     </article>`).join("");
 }
+function renderDress(){
+  const el = $("#dressList"); if(!el) return;
+  el.innerHTML = CONFIG.dress.map(d=>`
+    <div class="dr">
+      <h3>${d.color?`<span class="sw" style="background:${d.color}"></span>`:""}${t(d.title)}</h3>
+      <p class="dd">${longDate(d.date)}</p>
+      <p class="ds">${t(d.wear)}</p>
+    </div>`).join("");
+}
 function renderTrains(){
   const el = $("#routes"); if(!el) return;
   el.innerHTML = CONFIG.trains.map(r=>`
@@ -433,11 +467,12 @@ function applyLang(l){
   $("#heroDate").textContent = longDate(CONFIG.events[0].date);
   $("#rsvpBtn").textContent = CONFIG.whatsapp ? t("rsvpB") : t("rsvpS");
   $("#langSel").value = l;
-  renderEvents(); renderTrains(); renderCards();
+  renderEvents(); renderDress(); renderTrains(); renderCards();
 }
 
 /* ---------- hide switches ---------- */
 if(!CONFIG.showTrains) $("#travel").remove();
+if(!CONFIG.showDress) $("#dress").remove();
 if(!CONFIG.showBlessings) $("#blessings").remove();
 if(!CONFIG.showCards) $("#cards").remove();
 
