@@ -228,6 +228,13 @@ footer small{display:block;font-family:var(--sans);font-size:.8rem;color:#9aa3c4
  </details>
 </section>
 
+<section id="photos" style="padding-top:24px">
+  <h2 data-i18n="phT"></h2>
+  <div class="rule"></div>
+  <p class="lead" data-i18n="phL"></p>
+  <div class="all"><a class="btn" id="photoBtn" href="#" target="_blank" rel="noopener" data-i18n="phB"></a></div>
+</section>
+
 <footer>
   <span id="footNames"></span>
   <small data-i18n="foot"></small>
@@ -253,6 +260,8 @@ const CONFIG = {
     { key: "brC", file: "card-bride.jpg", pdf: "card-bride.pdf", download: "Piu-Soumen-Invitation-Bride-Side.jpg", pdfName: "Piu-Soumen-Invitation-Bride-Side.pdf" },
     { key: "grC", file: "card-groom.jpg", pdf: "card-groom.pdf", download: "Piu-Soumen-Invitation-Groom-Side.jpg", pdfName: "Piu-Soumen-Invitation-Groom-Side.pdf" }
   ],
+  showPhotos: true,        // false = hide the photo collection section
+  photosUrl: "https://drive.google.com/drive/folders/1qf1rfR_-kdqJuEJ3eOQf1Eo9g5GwYP1B",
   showDress: true,         // false = hide the dress code section
   dress: [
     { date: "2027-01-26", title: "haldi", wear: "dcY", when: "tM", color: "#e8b923" },
@@ -299,6 +308,7 @@ en:{names:["Piu","&","Soumen"],music:"Music",
  evT:"The celebrations",evL:"Save the dates and find your way to the venue.",
  dir:"Get directions",gcal:"Google Calendar",ics:"Apple / Outlook",all:"Save both events to calendar",share:"Share invitation",
  dcT:"Dress code",dcL:"What to wear for each celebration.",haldi:"Haldi Ceremony",dcY:"Yellow ethnic wear",dcA:"Ethnic or formal, as you like",tM:"Morning to afternoon",tE:"Evening onwards",
+ phT:"Photo collection",phL:"Our photos, all in one place.",phB:"Open photo collection",
  ev0:"Marriage Ceremony",ev1:"Reception",
  trainB:"Travelling by train? Tap to see options",trainL:"Nearest station: Garhbeta (GBA).",trainN:"Please confirm timings on IRCTC or NTES before you travel.",
  rsvpT:"Will you join us?",rsvpL:"Let us know you're coming so we can welcome you properly.",rsvpB:"Confirm on WhatsApp",rsvpS:"Share this invitation",
@@ -313,6 +323,7 @@ hi:{names:["पीयू","और","सौमेन"],music:"संगीत",
  evT:"समारोह",evL:"तारीखें सहेजें और स्थान तक पहुँचने का रास्ता पाएँ।",
  dir:"रास्ता देखें",gcal:"गूगल कैलेंडर",ics:"Apple / Outlook",all:"दोनों कार्यक्रम कैलेंडर में सहेजें",share:"निमंत्रण साझा करें",
  dcT:"ड्रेस कोड",dcL:"हर समारोह के लिए पहनावा।",haldi:"हल्दी की रस्म",dcY:"पीले रंग के पारंपरिक वस्त्र",dcA:"पारंपरिक या फ़ॉर्मल, जैसा आपको पसंद हो",tM:"सुबह से दोपहर तक",tE:"शाम से आगे",
+ phT:"फ़ोटो संग्रह",phL:"हमारी तस्वीरें, एक ही जगह।",phB:"फ़ोटो संग्रह खोलें",
  ev0:"विवाह समारोह",ev1:"स्वागत समारोह",
  trainB:"ट्रेन से आ रहे हैं? विकल्प देखने के लिए टैप करें",trainL:"निकटतम स्टेशन: गढ़बेटा (GBA)।",trainN:"यात्रा से पहले IRCTC या NTES पर समय की पुष्टि करें।",
  rsvpT:"क्या आप हमारे साथ होंगे?",rsvpL:"अपने आने की सूचना दें ताकि हम आपका स्वागत कर सकें।",rsvpB:"WhatsApp पर पुष्टि करें",rsvpS:"यह निमंत्रण साझा करें",
@@ -327,6 +338,7 @@ bn:{names:["পিউ","ও","সৌমেন"],music:"সংগীত",
  evT:"অনুষ্ঠানসূচি",evL:"তারিখ সংরক্ষণ করুন এবং অনুষ্ঠানস্থলের পথ খুঁজে নিন।",
  dir:"পথ দেখুন",gcal:"গুগল ক্যালেন্ডার",ics:"Apple / Outlook",all:"দুটি অনুষ্ঠানই ক্যালেন্ডারে সংরক্ষণ করুন",share:"আমন্ত্রণ শেয়ার করুন",
  dcT:"পোশাকবিধি",dcL:"প্রতিটি অনুষ্ঠানের জন্য কী পরবেন।",haldi:"গায়ে হলুদ",dcY:"হলুদ রঙের ঐতিহ্যবাহী পোশাক",dcA:"ঐতিহ্যবাহী বা ফরমাল, আপনার পছন্দমতো",tM:"সকাল থেকে দুপুর",tE:"সন্ধ্যা থেকে",
+ phT:"ছবির সংগ্রহ",phL:"আমাদের সব ছবি এক জায়গায়।",phB:"ছবির সংগ্রহ দেখুন",
  ev0:"শুভ বিবাহ",ev1:"রিসেপশন",
  trainB:"ট্রেনে আসছেন? বিকল্প দেখতে ট্যাপ করুন",trainL:"নিকটতম স্টেশন: গড়বেতা (GBA)।",trainN:"যাত্রার আগে IRCTC বা NTES-এ সময় মিলিয়ে নিন।",
  rsvpT:"আপনি কি আসছেন?",rsvpL:"আপনার আসার কথা জানান, যাতে আমরা ঠিকভাবে আপনাকে স্বাগত জানাতে পারি।",rsvpB:"WhatsApp-এ নিশ্চিত করুন",rsvpS:"এই আমন্ত্রণ শেয়ার করুন",
@@ -341,6 +353,7 @@ or:{names:["ପିଉ","ଓ","ସୌମେନ"],music:"ସଂଗୀତ",
  evT:"ଉତ୍ସବ",evL:"ତାରିଖ ସଂରକ୍ଷଣ କରନ୍ତୁ ଏବଂ ସ୍ଥାନକୁ ଯିବା ବାଟ ଦେଖନ୍ତୁ।",
  dir:"ବାଟ ଦେଖନ୍ତୁ",gcal:"ଗୁଗଲ୍ କ୍ୟାଲେଣ୍ଡର",ics:"Apple / Outlook",all:"ଉଭୟ ଅନୁଷ୍ଠାନ କ୍ୟାଲେଣ୍ଡରରେ ସଂରକ୍ଷଣ କରନ୍ତୁ",share:"ନିମନ୍ତ୍ରଣ ସେୟାର୍ କରନ୍ତୁ",
  dcT:"ପୋଷାକ ସୂଚନା",dcL:"ପ୍ରତ୍ୟେକ ଉତ୍ସବ ପାଇଁ କେଉଁ ପୋଷାକ ପିନ୍ଧିବେ।",haldi:"ହଳଦୀ ରୀତି",dcY:"ହଳଦିଆ ରଙ୍ଗର ପାରମ୍ପରିକ ପୋଷାକ",dcA:"ପାରମ୍ପରିକ କିମ୍ବା ଫର୍ମାଲ୍, ଆପଣଙ୍କ ପସନ୍ଦ ଅନୁସାରେ",tM:"ସକାଳୁ ଅପରାହ୍ନ ପର୍ଯ୍ୟନ୍ତ",tE:"ସନ୍ଧ୍ୟାରୁ",
+ phT:"ଫଟୋ ସଂଗ୍ରହ",phL:"ଆମର ସମସ୍ତ ଫଟୋ ଗୋଟିଏ ସ୍ଥାନରେ।",phB:"ଫଟୋ ସଂଗ୍ରହ ଖୋଲନ୍ତୁ",
  ev0:"ବିବାହ ଉତ୍ସବ",ev1:"ରିସେପ୍ସନ୍",
  trainB:"ଟ୍ରେନରେ ଆସୁଛନ୍ତି? ବିକଳ୍ପ ଦେଖିବାକୁ ଟାପ୍ କରନ୍ତୁ",trainL:"ନିକଟତମ ଷ୍ଟେସନ୍: ଗଢ଼ବେତା (GBA)।",trainN:"ଯାତ୍ରା ପୂର୍ବରୁ IRCTC କିମ୍ବା NTES ରେ ସମୟ ଯାଞ୍ଚ କରନ୍ତୁ।",
  rsvpT:"ଆପଣ କ’ଣ ଆସିବେ?",rsvpL:"ଆପଣଙ୍କ ଆସିବା ବିଷୟରେ ଜଣାନ୍ତୁ, ଯେପରି ଆମେ ଆପଣଙ୍କୁ ଭଲ ଭାବରେ ସ୍ୱାଗତ କରିପାରିବୁ।",rsvpB:"WhatsApp ରେ ନିଶ୍ଚିତ କରନ୍ତୁ",rsvpS:"ଏହି ନିମନ୍ତ୍ରଣ ସେୟାର୍ କରନ୍ତୁ",
@@ -355,6 +368,7 @@ te:{names:["పియు","&","సౌమెన్"],music:"సంగీతం",
  evT:"వేడుకలు",evL:"తేదీలను సేవ్ చేసుకోండి, వేదికకు దారి తెలుసుకోండి.",
  dir:"దారి చూడండి",gcal:"గూగుల్ క్యాలెండర్",ics:"Apple / Outlook",all:"రెండు కార్యక్రమాలను క్యాలెండర్‌లో సేవ్ చేయండి",share:"ఆహ్వానాన్ని షేర్ చేయండి",
  dcT:"డ్రెస్ కోడ్",dcL:"ప్రతి వేడుకకు ధరించాల్సిన దుస్తులు.",haldi:"పసుపు కార్యక్రమం",dcY:"పసుపు రంగు సంప్రదాయ దుస్తులు",dcA:"సంప్రదాయ లేదా ఫార్మల్, మీ ఇష్టం",tM:"ఉదయం నుండి మధ్యాహ్నం వరకు",tE:"సాయంత్రం నుండి",
+ phT:"ఫోటో సేకరణ",phL:"మా ఫోటోలన్నీ ఒకే చోట.",phB:"ఫోటో సేకరణ తెరవండి",
  ev0:"వివాహ వేడుక",ev1:"రిసెప్షన్",
  trainB:"రైలులో వస్తున్నారా? ఎంపికల కోసం నొక్కండి",trainL:"సమీప స్టేషన్: గడ్‌బేటా (GBA).",trainN:"ప్రయాణానికి ముందు IRCTC లేదా NTESలో సమయాలను నిర్ధారించుకోండి.",
  rsvpT:"మీరు మాతో చేరతారా?",rsvpL:"మీ రాకను తెలియజేయండి, మేము మిమ్మల్ని సముచితంగా స్వాగతిస్తాము.",rsvpB:"WhatsAppలో నిర్ధారించండి",rsvpS:"ఈ ఆహ్వానాన్ని షేర్ చేయండి",
@@ -473,6 +487,8 @@ function applyLang(l){
 /* ---------- hide switches ---------- */
 if(!CONFIG.showTrains) $("#travel").remove();
 if(!CONFIG.showDress) $("#dress").remove();
+if(!CONFIG.showPhotos || !CONFIG.photosUrl) $("#photos").remove();
+else $("#photoBtn").href = CONFIG.photosUrl;
 if(!CONFIG.showBlessings) $("#blessings").remove();
 if(!CONFIG.showCards) $("#cards").remove();
 
